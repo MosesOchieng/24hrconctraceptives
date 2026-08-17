@@ -1,13 +1,20 @@
-import { ArrowRight, Check, ChevronRight, Clock3, HeartHandshake, MapPin, Menu, ShieldCheck, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Clock3, HeartHandshake, Lightbulb, MapPin, MapPinned, Menu, ShieldCheck, Sparkles, Target, X } from "lucide-react";
 import { useState } from "react";
 
 const features = [
-  { icon: "◌", title: "Cycle & menses", body: "Track dates, symptoms and moods. See patterns without pretending your body is predictable." },
-  { icon: "⌁", title: "Sexual health insights", body: "Clear, cautious context from the information you choose to log—never a diagnosis." },
-  { icon: "◒", title: "Family planning", body: "Choose what you are working toward: prevent, plan, understand, or simply explore." },
+  { icon: Target, title: "Cycle & menses", body: "Track dates, symptoms and moods. See patterns without pretending your body is predictable." },
+  { icon: Lightbulb, title: "Sexual health insights", body: "Clear, cautious context from the information you choose to log—never a diagnosis." },
+  { icon: HeartHandshake, title: "Family planning", body: "Choose what you are working toward: prevent, plan, understand, or simply explore." },
 ];
 
 const products = ["Condoms", "Pregnancy tests", "Menstrual products", "Lubricants"];
+
+const appSections = [
+  { number: "01", icon: Target, eyebrow: "Cycle & menses", title: "See your cycle with more context.", body: "Keep track of dates, symptoms and moods, then see estimated windows and cycle history in one calm place.", items: ["Cycle calendar", "Next-period estimate", "Symptoms and mood tracking"], className: "bg-[#e9f5ef] text-[#087f76]" },
+  { number: "02", icon: Lightbulb, eyebrow: "Sexual health", title: "Turn your notes into understanding.", body: "Log only what feels right and receive clear, cautious education about the patterns you choose to explore.", items: ["Private activity log", "Protection tracking", "Learn at your own pace"], className: "bg-[#fff0e7] text-[#d95f66]" },
+  { number: "03", icon: HeartHandshake, eyebrow: "Family planning", title: "Start with the goal that is yours.", body: "The experience adapts whether you are preventing pregnancy, planning one, supporting a partner, or still figuring it out.", items: ["Prevent pregnancy", "Plan a pregnancy", "Understand your body"], className: "bg-[#e9eef8] text-[#365d91]" },
+  { number: "04", icon: MapPinned, eyebrow: "24Hour near you", title: "Move from insight to care.", body: "Find a nearby 24Hour machine, check what is available, and get what you need without adding another search.", items: ["Nearby machine locator", "Live availability", "Directions when you need them"], className: "bg-[#e7f3f2] text-[#146e73]" },
+];
 
 export function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,13 +38,13 @@ export function LandingPage() {
         </a>
         <nav className="hidden items-center gap-8 text-sm font-semibold text-[#41636b] md:flex">
           <a href="#companion" className="transition-colors hover:text-[#087f76]">The companion</a>
-          <a href="#insights" className="transition-colors hover:text-[#087f76]">How it helps</a>
+           <a href="#app-sections" className="transition-colors hover:text-[#087f76]">Inside the app</a>
           <a href="#network" className="transition-colors hover:text-[#087f76]">Find a machine</a>
         </nav>
         <a href="#download" className="hidden rounded-full bg-[#087f76] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(8,127,118,.2)] transition-transform hover:-translate-y-0.5 md:block">Get started <ArrowRight className="ml-2 inline h-4 w-4" /></a>
         <button aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)} className="rounded-full p-2 text-[#087f76] md:hidden">{menuOpen ? <X /> : <Menu />}</button>
         {menuOpen && <div className="absolute right-5 top-20 flex w-56 flex-col gap-4 rounded-2xl bg-white p-5 text-sm font-semibold shadow-xl md:hidden">
-          <a onClick={() => setMenuOpen(false)} href="#companion">The companion</a><a onClick={() => setMenuOpen(false)} href="#insights">How it helps</a><a onClick={() => setMenuOpen(false)} href="#network">Find a machine</a>
+           <a onClick={() => setMenuOpen(false)} href="#companion">The companion</a><a onClick={() => setMenuOpen(false)} href="#app-sections">Inside the app</a><a onClick={() => setMenuOpen(false)} href="#network">Find a machine</a>
         </div>}
       </header>
 
@@ -66,7 +73,36 @@ export function LandingPage() {
       <section className="border-y border-[#d7e7e2] bg-[#e9f3ed] px-5 py-8 md:px-10"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5"><p className="serif text-2xl text-[#082b38]">The vending machine is the infrastructure.</p><p className="serif text-2xl text-[#087f76]">The app is the care layer.</p><p className="serif text-2xl text-[#ef666d]">Together, a 24Hour ecosystem.</p></div></section>
 
       <section id="companion" className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
-        <div className="grid gap-14 md:grid-cols-[.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#ef666d]">More than a tracker</p><h2 className="serif mt-4 text-4xl leading-tight md:text-5xl">A little more clarity for the questions you carry.</h2><p className="mt-6 leading-7 text-[#527079]">Open 24Hour when you want to understand a change, prepare for a conversation, or find something nearby. It meets you where you are, with no judgment attached.</p></div><div className="grid gap-4 sm:grid-cols-3">{features.map((feature, i) => <article key={feature.title} className="rounded-3xl border border-[#d5e6e0] bg-[#fbfcf8] p-6 transition-transform hover:-translate-y-1"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#d9eee7] text-2xl font-bold text-[#087f76]">{feature.icon}</span><h3 className="mt-7 font-bold">{feature.title}</h3><p className="mt-3 text-sm leading-6 text-[#668087]">{feature.body}</p></article>)}</div></div>
+         <div className="grid gap-14 md:grid-cols-[.8fr_1.2fr]"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#ef666d]">More than a tracker</p><h2 className="serif mt-4 text-4xl leading-tight md:text-5xl">A little more clarity for the questions you carry.</h2><p className="mt-6 leading-7 text-[#527079]">Open 24Hour when you want to understand a change, prepare for a conversation, or find something nearby. It meets you where you are, with no judgment attached.</p></div><div className="grid gap-4 sm:grid-cols-3">{features.map((feature) => { const Icon = feature.icon; return <article key={feature.title} className="rounded-3xl border border-[#d5e6e0] bg-[#fbfcf8] p-6 transition-transform hover:-translate-y-1"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#d9eee7] text-[#087f76]"><Icon className="h-5 w-5" /></span><h3 className="mt-7 font-bold">{feature.title}</h3><p className="mt-3 text-sm leading-6 text-[#668087]">{feature.body}</p></article>; })}</div></div>
+      </section>
+
+      <section id="app-sections" className="border-y border-[#d7e7e2] bg-[#fbfcf8] px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#ef666d]">Inside the 24Hour app</p>
+            <h2 className="serif mt-5 text-4xl leading-tight md:text-6xl">Four spaces for the things that matter.</h2>
+            <p className="mt-6 leading-7 text-[#527079]">The mobile experience stays simple by giving each kind of support its own place—so you can go straight to what would help today.</p>
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            {appSections.map((section) => {
+              const Icon = section.icon;
+              return (
+                <article key={section.number} className="group rounded-[2rem] border border-[#d5e6e0] bg-white p-7 transition-transform hover:-translate-y-1 md:p-9">
+                  <div className="flex items-start justify-between gap-5">
+                    <span className={`grid h-12 w-12 place-items-center rounded-2xl ${section.className}`}><Icon className="h-5 w-5" /></span>
+                    <span className="serif text-4xl text-[#c8dcd6]">{section.number}</span>
+                  </div>
+                  <p className="mt-8 text-xs font-bold uppercase tracking-[.16em] text-[#087f76]">{section.eyebrow}</p>
+                  <h3 className="serif mt-3 max-w-md text-3xl leading-tight text-[#082b38]">{section.title}</h3>
+                  <p className="mt-4 max-w-lg text-sm leading-6 text-[#668087]">{section.body}</p>
+                  <div className="mt-7 flex flex-wrap gap-2">
+                    {section.items.map((item) => <span key={item} className="rounded-full bg-[#f1f6f2] px-3 py-2 text-xs font-semibold text-[#41636b]">{item}</span>)}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       <section id="insights" className="relative overflow-hidden bg-[#082b38] px-5 py-24 text-[#f4f7f3] md:px-10 md:py-32"><div className="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(circle_at_70%_40%,rgba(23,150,137,.28),transparent_58%)]" /><div className="relative mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-[1fr_.9fr]"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#f58a89]">Your 24Hour insight</p><h2 className="serif mt-5 max-w-xl text-4xl leading-tight md:text-6xl">Information that respects your uncertainty.</h2><p className="mt-6 max-w-lg leading-8 text-[#b5d1cc]">The more you choose to share, the more helpful the picture becomes. Not certainty. Not diagnosis. Just understandable context to help you make your next decision.</p><a href="#download" className="mt-8 inline-flex items-center rounded-full bg-[#f58a89] px-6 py-4 text-sm font-bold text-[#082b38] transition-transform hover:-translate-y-1">See how insights work <ArrowRight className="ml-2 h-4 w-4" /></a></div><div className="rounded-[2rem] border border-[#31616a] bg-[#103e49] p-6 shadow-2xl"><div className="flex items-center justify-between border-b border-[#31616a] pb-5"><span className="font-bold">A pattern worth knowing</span><Sparkles className="h-5 w-5 text-[#f58a89]" /></div><p className="mt-6 text-2xl font-semibold leading-snug">You’ve logged <span className="text-[#7ed2c2]">5 cycles.</span> Your average cycle length is 29 days.</p><p className="mt-5 text-sm leading-6 text-[#b5d1cc]">Your periods have been relatively consistent over the last 3 months. You usually report cramps during the first two days.</p><div className="mt-7 flex flex-wrap gap-2">{["Cycle changes", "Contraception", "STIs", "Pregnancy", "Period health"].map(x => <span key={x} className="rounded-full bg-[#1d5360] px-3 py-2 text-xs font-semibold text-[#d7eeea]">{x} <ChevronRight className="ml-1 inline h-3 w-3" /></span>)}</div></div></div></section>
