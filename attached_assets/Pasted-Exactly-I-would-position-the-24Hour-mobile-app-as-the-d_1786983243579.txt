@@ -1,0 +1,181 @@
+Exactly. I would position the 24Hour mobile app as the digital health layer behind the vending network—not simply a period tracker.
+
+The core idea
+
+Your body. Your choices. Better insights.
+
+The app helps users understand their menstrual cycle, sexual health and family-planning needs, while connecting them to the physical 24Hour network when they need products.
+
+Main app experience
+
+1. Cycle & Menses
+
+* Track period start/end dates
+* Cycle calendar
+* Predicted next period
+* Fertile-window estimates
+* Cycle history
+* Symptoms and mood tracking
+
+2. Sexual Health Insights
+A personalized dashboard that turns what the user logs into understandable insights.
+
+For example:
+
+Your cycle is approaching its fertile window.
+
+Your period is expected in approximately 4 days.
+
+You logged unprotected sex during a potentially fertile period.
+
+The wording should be educational and cautious—not present predictions as medical certainty.
+
+3. Family Planning
+
+Users can choose their goal:
+
+Avoid pregnancy
+Plan a pregnancy
+Understand my cycle
+Not sure yet
+
+The app then adapts the information it presents.
+
+4. Sexual Activity
+
+Private tracking for:
+
+* Sexual activity
+* Protection used
+* Condom use
+* Emergency contraception
+* Pregnancy-test results
+
+This can help users understand their own history without judgment.
+
+5. 24Hour Machine Locator
+
+This is where the app connects directly to the physical business.
+
+Need something?
+
+Find a 24Hour machine →
+
+The app can show nearby machines and what products are available.
+
+For example:
+
+24Hour — Umoja 3
+🟢 Available now
+
+Condoms ✓
+Pregnancy tests ✓
+Menstrual products ✓
+Lubricants ✓
+
+Get directions →
+
+⸻
+
+Make it inclusive
+
+I would not make the app exclusively a women’s period-tracking app.
+
+Have the onboarding ask:
+
+What would you like help with?
+
+My cycle
+Pregnancy planning
+Pregnancy prevention
+Sexual health
+Understanding my body
+Supporting my partner
+
+That makes the product useful to women, men and couples, while allowing the experience to personalize itself.
+
+⸻
+
+The really interesting feature: the Health Insights engine
+
+Instead of simply showing a calendar, the app could gradually build a personal health picture from information the user chooses to provide.
+
+Your 24Hour Insight
+
+You’ve logged 5 cycles. Your average cycle length is 29 days.
+
+Your periods have been relatively consistent over the last 3 months.
+
+You usually report cramps during the first two days of your period.
+
+Then educational recommendations:
+
+Learn about:
+Cycle changes →
+Contraception →
+STIs →
+Pregnancy →
+Emergency contraception →
+Period health →
+
+The important distinction is:
+
+The app provides health education, tracking and insights—not diagnosis.
+
+⸻
+
+And the home screen should be VERY simple
+
+Imagine opening the app:
+
+Good evening 👋
+
+Your cycle
+
+Day 18
+
+████████████░░░░
+
+Estimated fertile window
+
+2 days remaining
+
+⸻
+
+Your insights
+
+🩷 Cycle
+
+Your next period is estimated around Aug 29.
+
+🛡️ Protection
+
+Learn about contraception options that may suit your goals.
+
+💡 Today
+
+You’re approaching your estimated fertile window. Learn more →
+
+⸻
+
+24Hour near you
+
+Umoja 3
+
+OPEN • 24/7
+
+Condoms • Tests • Period Care
+
+View machine →
+
+⸻
+
+Bottom navigation
+
+Home | Calendar | Insights | 24Hour | Profile
+
+That gives 24Hour Contraceptives a much bigger identity:
+
+The vending machine is the physical infrastructure.
+The app is the digital health companion.
+Together, they create the 24Hour ecosystem.
