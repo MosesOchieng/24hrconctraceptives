@@ -41,10 +41,16 @@ Create a **Static Site** connected to this GitHub repository:
 | Setting | Value |
 | --- | --- |
 | Root Directory | *(leave empty)* |
-| Build Command | `pnpm install --frozen-lockfile && PORT=10000 BASE_PATH=/ pnpm --filter @workspace/mockup-sandbox run build` |
+| Build Command | `pnpm install --frozen-lockfile && pnpm run build` |
 | Publish Directory | `artifacts/mockup-sandbox/dist` |
 
 The website currently stores check-in interactions in browser state. Connect the API and database before treating personal health data as production-ready.
+
+The Vite build uses `/` and port `5173` as defaults, so the workspace-wide build command works on Render without extra environment variables. If you deploy only the website, the scoped command below is also valid:
+
+```bash
+pnpm install --frozen-lockfile && PORT=10000 BASE_PATH=/ pnpm --filter @workspace/mockup-sandbox run build
+```
 
 ### API (Render Web Service)
 
