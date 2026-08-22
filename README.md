@@ -32,9 +32,24 @@ The website will be available at `http://localhost:8081/__mockup/`. The API heal
 
 ## Deploy to Render
 
-The website and API are separate services on Render. This keeps the static frontend fast and lets the API scale independently.
+The website can be deployed as a single Render Web Service (recommended for the current frontend-first version), or as separate static frontend and API services.
 
-### Website (Render Static Site)
+### Option A: Single Render Web Service
+
+This option displays the landing page at the Render service URL and keeps the API health check available at `/api/healthz`.
+
+| Setting | Value |
+| --- | --- |
+| Service Type | Web Service |
+| Root Directory | *(leave empty)* |
+| Runtime | Node |
+| Build Command | `pnpm install --frozen-lockfile && pnpm run build` |
+| Start Command | `pnpm --filter @workspace/api-server run start` |
+| Health Check Path | `/api/healthz` |
+
+Render provides the `PORT` environment variable automatically. Open the service URL after deployment to see the 24Hour landing page.
+
+### Option B: Separate Website (Render Static Site)
 
 Create a **Static Site** connected to this GitHub repository:
 
@@ -52,7 +67,7 @@ The Vite build uses `/` and port `5173` as defaults, so the workspace-wide build
 pnpm install --frozen-lockfile && PORT=10000 BASE_PATH=/ pnpm --filter @workspace/mockup-sandbox run build
 ```
 
-### API (Render Web Service)
+### Separate API (Render Web Service)
 
 Create a separate **Web Service** from the same repository:
 
