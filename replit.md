@@ -1,6 +1,6 @@
-# [Project name]
+# 24Hour
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+24Hour is a privacy-first sexual health and cycle companion that connects personal insights with nearby essential products.
 
 ## Run & Operate
 
@@ -22,23 +22,29 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- Website UI: `artifacts/mockup-sandbox/src/App.tsx` and `artifacts/mockup-sandbox/src/index.css`
+- API routes: `artifacts/api-server/src/routes/`
+- API contract: `lib/api-spec/openapi.yaml`
+- Database schema: `lib/db/src/schema/`
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The website is currently a frontend-first experience; check-in interactions are intentionally local until account and persistence flows are implemented.
+- Predictions use cautious, educational language and are not medical advice.
+- The product is designed to be inclusive of cycle tracking, sexual health, pregnancy planning, and partner support.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The current website provides a cycle overview, gentle insight card, quick health logging, and a nearby 24Hour machine locator preview. The API currently exposes a health check and is ready to grow behind the UI.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+Use the existing pnpm workspace and artifact structure. Avoid migrating stacks or replacing the API/database foundation.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- The mockup website's Vite config requires `PORT` and `BASE_PATH` at build/dev time.
+- On Render, use `BASE_PATH=/` and publish `artifacts/mockup-sandbox/dist`.
 
 ## Pointers
 
